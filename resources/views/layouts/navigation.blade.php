@@ -2,11 +2,7 @@
     <div class="container-wide">
         <div class="flex h-20 items-center justify-between gap-6">
             <div class="flex items-center gap-8">
-                <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg font-display text-lg font-bold text-white"
-                          style="background-image: linear-gradient(220deg, #457aff 0%, #1e59ff 60%);">N</span>
-                    <span class="font-display text-xl font-bold tracking-tight text-white">NoteWise</span>
-                </a>
+                <x-brand />
 
                 <nav class="hidden items-center gap-8 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">

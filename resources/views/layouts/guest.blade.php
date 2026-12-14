@@ -7,6 +7,10 @@
 
     <title>@if(request()->routeIs('login')) Log in @elseif(request()->routeIs('register')) Create account @elseif(request()->routeIs('password.*')) Reset password @else Account @endif — NoteWise</title>
 
+    <meta name="theme-color" content="#000033">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=hind:400,500|inter:400,500,600|sora:300,400,600,700&display=swap" rel="stylesheet">
 
@@ -17,11 +21,7 @@
 
     <header class="relative">
         <div class="container-wide flex h-20 items-center justify-between">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-lg font-display text-lg font-bold text-white"
-                      style="background-image: linear-gradient(220deg, #457aff 0%, #1e59ff 60%);">N</span>
-                <span class="font-display text-xl font-bold tracking-tight text-white">NoteWise</span>
-            </a>
+            <x-brand />
             <a href="{{ route('home') }}" class="link-arrow-dark text-[14px]">
                 Back to summarizer
                 <span class="arrow">

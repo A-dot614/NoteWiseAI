@@ -23,7 +23,7 @@
     <section class="band-tight bg-canvas">
         <div class="container-wide">
             @if(session('status'))
-                <div class="mb-6 rounded-[4px] border border-hairline bg-surface px-4 py-3 font-sans text-[13px] text-ink">
+                <div class="notice mb-6">
                     {{ session('status') }}
                 </div>
             @endif

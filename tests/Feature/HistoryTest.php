@@ -39,7 +39,7 @@ class HistoryTest extends TestCase
         $summary = Summary::factory()->create(['user_id' => $other->id]);
 
         $this->actingAs($owner)
-            ->get('/history/' . $summary->id)
+            ->get('/history/'.$summary->id)
             ->assertStatus(403);
     }
 
@@ -51,7 +51,7 @@ class HistoryTest extends TestCase
         $summary = Summary::factory()->create(['user_id' => $other->id]);
 
         $this->actingAs($owner)
-            ->delete('/history/' . $summary->id)
+            ->delete('/history/'.$summary->id)
             ->assertStatus(403);
 
         $this->assertDatabaseHas('summaries', ['id' => $summary->id]);
@@ -63,7 +63,7 @@ class HistoryTest extends TestCase
         $summary = Summary::factory()->create(['user_id' => $user->id]);
 
         $this->actingAs($user)
-            ->delete('/history/' . $summary->id)
+            ->delete('/history/'.$summary->id)
             ->assertRedirect('/history')
             ->assertSessionHas('status');
 
@@ -100,6 +100,19 @@ class HistoryTest extends TestCase
             ->assertStatus(403);
     }
 
+    public function test_pdf_download_returns_a_valid_pdf_document(): void
+    {
+        $user = User::factory()->create();
+        $summary = Summary::factory()->create(['user_id' => $user->id]);
+
+        $response = $this->actingAs($user)
+            ->get("/summaries/{$summary->id}/download/pdf");
+
+        $response->assertStatus(200);
+        $response->assertHeader('Content-Type', 'application/pdf');
+        $this->assertStringStartsWith('%PDF', $response->getContent());
+    }
+
     public function test_guest_can_download_a_generated_result(): void
     {
         $response = $this->post('/download', [
@@ -113,5 +126,23 @@ class HistoryTest extends TestCase
         $response->assertStatus(200);
         $response->assertHeader('Content-Disposition', 'attachment; filename="notewise-summary-guest.txt"');
         $response->assertSee('Biology and cells summary.');
+    }
+
+    public function test_guest_download_accepts_scored_keyword_objects(): void
+    {
+        $response = $this->post('/download', [
+            'text' => 'Some original notes text here about biology and cells.',
+            'summary' => 'Biology and cells summary.',
+            'keywords' => json_encode([
+                ['term' => 'biology', 'score' => 0.82],
+                ['term' => 'cells', 'score' => 0.51],
+            ]),
+            'length' => 'short',
+            'format' => 'md',
+        ]);
+
+        $response->assertStatus(200);
+        $response->assertSee('`biology`');
+        $response->assertSee('`cells`');
     }
 }

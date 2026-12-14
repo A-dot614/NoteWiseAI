@@ -5,7 +5,7 @@
     </p>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-5 rounded-[4px] border border-hairline bg-frost px-3 py-2 font-sans text-[14px] font-medium text-ink">
+        <div class="notice mb-5 font-medium">
             {{ __('A new verification link has been sent to the email address you provided during registration.') }}
         </div>
     @endif

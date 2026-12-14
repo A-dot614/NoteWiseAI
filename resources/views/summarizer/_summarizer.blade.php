@@ -65,10 +65,10 @@ $selectedMode = $selectedMode ?? old('mode', SummarizerManager::MODE_TFIDF);
 
                 <div class="mt-3 grid gap-3 sm:grid-cols-2">
                     @foreach($modes as $mode)
-                        <label class="flex cursor-pointer select-none items-start gap-3 rounded-lg border border-hairline bg-surface p-4 transition hover:border-[#b9c3e8] has-[:checked]:border-primary-deep has-[:checked]:bg-frost {{ !$mode['available'] ? 'opacity-50' : '' }}">
+                        <label class="flex cursor-pointer select-none items-start gap-3 rounded-lg border border-hairline bg-surface p-4 transition hover:border-lavender has-[:checked]:border-primary-deep has-[:checked]:bg-frost {{ !$mode['available'] ? 'opacity-50' : '' }}">
                             <input type="radio" name="mode" value="{{ $mode['value'] }}" {{
                                 ($selectedMode === $mode['value']) ? ' checked' : ''
-                            }} class="mt-0.5 h-4 w-4 accent-[#003dff] {{ !$mode['available'] ? 'disabled' : '' }}" onchange="window.selectedMode='{{ $mode['value'] }}'">
+                            }} class="mt-0.5 h-4 w-4 accent-primary-deep {{ !$mode['available'] ? 'disabled' : '' }}" onchange="window.selectedMode='{{ $mode['value'] }}'">
                             <div>
                                 <span class="block font-display text-[15px] font-semibold text-ink">
                                     {{ $mode['label'] }}
@@ -90,7 +90,7 @@ $selectedMode = $selectedMode ?? old('mode', SummarizerManager::MODE_TFIDF);
                 </button>
             </div>
 
-            <p id="error-msg" class="mt-4 hidden rounded-[4px] border border-danger/40 bg-[#fdf2f2] p-3 font-sans text-[13px] text-danger"></p>
+            <p id="error-msg" class="notice-danger mt-4 hidden"></p>
         </form>
     </div>
 
@@ -161,7 +161,7 @@ $selectedMode = $selectedMode ?? old('mode', SummarizerManager::MODE_TFIDF);
                 : '<span class="badge badge-neutral">TF-IDF</span>';
 
             var fallbackNoticeHtml = (meta.fallback_notice)
-                ? '<div class="mb-5 rounded-[4px] border border-hairline bg-frost px-4 py-3"><p class="font-sans text-[13px] leading-[1.6] text-ink">' +
+                ? '<div class="notice mb-5"><p>' +
                   (meta.fallback_notice || 'AI unavailable, used fast mode.') + '</p></div>'
                 : '';
 

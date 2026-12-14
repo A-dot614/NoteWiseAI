@@ -71,7 +71,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                         </svg>
                     </div>
-                    <h3 class="font-display text-[21px] font-semibold leading-[1.33] bg-gradient-to-r from-[#2563eb] to-[#b75aff] bg-clip-text text-transparent">
+                    <h3 class="text-gradient-title font-display text-[21px] font-semibold leading-[1.33]">
                         Instant summaries
                     </h3>
                     <p class="mt-2 font-sans text-[14px] leading-[1.6] text-ink-muted">

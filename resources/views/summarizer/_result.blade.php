@@ -36,8 +36,8 @@ $summaryId = $result['summary_id'] ?? null;
     </div>
 
     @if(isset($meta['fallback_notice']) && $meta['fallback_notice'])
-        <div class="mb-5 rounded-[4px] border border-hairline bg-frost px-4 py-3">
-            <p class="font-sans text-[13px] leading-[1.6] text-ink">{{ $meta['fallback_notice'] }}</p>
+        <div class="notice mb-5">
+            <p>{{ $meta['fallback_notice'] }}</p>
         </div>
     @endif
 
